@@ -36,6 +36,13 @@ protected:
     auto* ctx = &getContext();
 
     // TODO: Task 4 (Bonus)
+    op->walk([](scf::ForOp forOp) { (void)loopUnrollByFactor(forOp, 3); });
+
+    RewritePatternSet patterns(ctx);
+    TripleOp::getCanonicalizationPatterns(patterns, ctx);
+    if (failed(applyPatternsGreedily(op, std::move(patterns)))) {
+      signalPassFailure();
+    }
   }
 };
 

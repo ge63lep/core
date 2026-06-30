@@ -26,7 +26,20 @@ struct RemoveThreeBackToBackTripleOps final : OpRewritePattern<TripleOp> {
   LogicalResult matchAndRewrite(TripleOp op,
                                 PatternRewriter& rewriter) const override {
     // TODO: Task 3
-    llvm::reportFatalInternalError("Not implemented yet");
+    auto nextOp = dyn_cast<TripleOp>(*op.getOutputQubit(0).user_begin());
+    if (!nextOp) {
+      return failure();
+    }
+
+    auto nextNextOp = dyn_cast<TripleOp>(*nextOp.getOutputQubit(0).user_begin());
+    if (!nextNextOp) {
+      return failure();
+    }
+
+    rewriter.replaceOp(nextNextOp, op.getInputQubits());
+    rewriter.eraseOp(nextOp);
+    rewriter.eraseOp(op);
+    return success();
   }
 };
 

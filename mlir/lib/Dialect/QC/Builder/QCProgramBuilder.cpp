@@ -265,18 +265,22 @@ DEFINE_ONE_TARGET_ZERO_PARAMETER(SXdgOp, sxdg)
 
 QCProgramBuilder& QCProgramBuilder::triple(Value qubit) {
   // TODO: Task 1.1b
-  llvm::reportFatalInternalError("Not implemented yet");
+  checkFinalized();
+  TripleOp::create(*this, TypeRange{}, ValueRange{qubit});
+  return *this;
 }
 
 QCProgramBuilder& QCProgramBuilder::ctriple(Value control, Value target) {
   // TODO: Task 1.1b
-  llvm::reportFatalInternalError("Not implemented yet");
+  return mctriple(ValueRange{control}, target);
 }
 
 QCProgramBuilder& QCProgramBuilder::mctriple(ValueRange controls,
                                              Value target) {
   // TODO: Task 1.1b
-  llvm::reportFatalInternalError("Not implemented yet");
+  ctrl(controls, target,
+       [&](ValueRange targets) { TripleOp::create(*this, TypeRange{}, ValueRange{targets[0]}); });
+  return *this;
 }
 
 // OneTargetOneParameter
